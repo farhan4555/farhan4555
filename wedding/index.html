@@ -97,9 +97,9 @@
   .corner{top:0;margin-top:-5.9%;width:40.14%;z-index:6}
   .corner.l{left:-5.9%}.corner.r{right:-5.9%}
   @media(min-width:768px){.corner.l{left:-18%}.corner.r{right:-18%}}
-  .arch{position:relative;z-index:5;margin:0 auto;width:85.26%;aspect-ratio:376/564}
-  .arch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;-webkit-mask-image:linear-gradient(#000 48%,transparent 66%);mask-image:linear-gradient(#000 48%,transparent 66%)}
-  .arch-text{position:absolute;left:50%;top:31.6%;transform:translateX(-50%);width:72%;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.2}
+  .arch{position:relative;margin:0 auto;width:85.26%;aspect-ratio:376/564}
+  .arch svg{position:absolute;z-index:0;inset:0;width:100%;height:100%;overflow:visible;-webkit-mask-image:linear-gradient(#000 48%,transparent 66%);mask-image:linear-gradient(#000 48%,transparent 66%)}
+  .arch-text{position:absolute;z-index:7;left:50%;top:31.6%;transform:translateX(-50%);width:72%;display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.2}
   .invite{white-space:pre-line;font-family:var(--sans);font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--olive)}
   @media(min-width:768px){.invite{font-size:13px}}
   .hero-name{white-space:nowrap;text-transform:uppercase;line-height:1;font-family:var(--display);color:var(--maroon);font-size:28px}
@@ -108,9 +108,9 @@
   @media(min-width:768px){.hero-amp{font-size:46px}}
   .scene{position:relative;z-index:0;margin-top:-84.58%;width:100%;aspect-ratio:441/511}
   .scene .tree{left:-4.54%;top:37.38%;width:117.01%;z-index:1;opacity:.9}
-  .scene .house{left:-20%;top:2%;width:132%;z-index:2}
+  .scene .house{left:0;top:9%;width:120%;z-index:2}
   .scene .house img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 93%,transparent 100%),linear-gradient(#000 82%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 93%,transparent 100%),linear-gradient(#000 82%,transparent 100%);mask-composite:intersect}
-  @media(min-width:768px){.scene .house{top:9%}}
+  @media(min-width:768px){.scene .house{left:-4%;top:12%;width:120%}}
   .scene .lotus{left:-8.16%;top:79.06%;width:31%;z-index:3}
   .scene .pea{left:50.11%;top:57.93%;width:53.51%;z-index:4}
   .scene .bird{left:-4.54%;top:58%;width:15.5%;z-index:5}
