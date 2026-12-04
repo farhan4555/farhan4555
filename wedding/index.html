@@ -596,8 +596,8 @@ Birulia, Mirpur Beribadh Road, Dhaka.</div>
         <button type="button" class="gif-btn" id="gifBtn" aria-expanded="false" aria-controls="picker" hidden>GIF</button>
       </div>
       <div class="picker" id="picker" hidden>
-        <input class="field" id="gifQ" type="search" placeholder="Search GIFs — wedding, dance, congrats…" autocomplete="off" enterkeyhint="search">
-        <div class="chips" id="chips"><button type="button">Mubarak</button><button type="button">Congratulations</button><button type="button">Wedding dance</button><button type="button">Bollywood</button><button type="button">Love</button><button type="button">Cheers</button><button type="button">Party</button></div>
+        <input class="field" id="gifQ" type="search" placeholder="Search GIPHY" autocomplete="off" enterkeyhint="search">
+        <div class="chips" id="chips"><button type="button">Trending</button><button type="button">Happy</button><button type="button">Love</button><button type="button">Congrats</button><button type="button">Dance</button><button type="button">LOL</button><button type="button">Wow</button><button type="button">Cheers</button><button type="button">Party</button><button type="button">Hug</button></div>
         <div class="pick-grid" id="pickGrid"></div>
         <p class="powered">Powered by GIPHY</p>
       </div>
@@ -863,7 +863,8 @@ Birulia, Mirpur Beribadh Road, Dhaka.</div>
   $('chips').addEventListener('click', e => {
     const c = e.target.closest('button'); if (!c) return;
     $('chips').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === c));
-    gifQ.value = c.textContent; clearTimeout(searchTimer); searchGifs(c.textContent);
+    const q = c.textContent === 'Trending' ? '' : c.textContent;
+    gifQ.value = q; clearTimeout(searchTimer); searchGifs(q);
   });
   gifQ.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => searchGifs(gifQ.value.trim()), 350); });
   gifQ.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(searchTimer); searchGifs(gifQ.value.trim()); gifQ.blur(); } });
