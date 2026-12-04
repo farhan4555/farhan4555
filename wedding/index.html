@@ -816,6 +816,9 @@ Birulia, Mirpur Beribadh Road, Dhaka.</div>
     if (seq !== searchSeq) return;
     if (!items) { pickGrid.innerHTML = '<p>GIF search is busy — try again.</p>'; return; }
     if (!items.length) { pickGrid.innerHTML = '<p>No GIFs found — try another word.</p>'; return; }
+    renderPicks(items);
+  }
+  function renderPicks(items) {
     pickGrid.replaceChildren(...items.map(g => {
       const b = document.createElement('button'); b.type = 'button';
       const img = document.createElement('img'); img.src = g.thumb; img.alt = 'GIF'; img.loading = 'lazy';
@@ -834,7 +837,8 @@ Birulia, Mirpur Beribadh Road, Dhaka.</div>
   gifQ.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => searchGifs(gifQ.value.trim()), 350); });
   gifQ.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(searchTimer); searchGifs(gifQ.value.trim()); gifQ.blur(); } });
   // show the GIF button only when search is set up on the live site
-  api('/api/gif-search?q=').then(items => { if (Array.isArray(items)) gifBtn.hidden = false; }).catch(() => {});
+  // (reuses the trending GIFs it fetched, so the picker opens instantly)
+  api('/api/gif-search?q=').then(items => { if (Array.isArray(items) && items.length) { gifBtn.hidden = false; renderPicks(items); } }).catch(() => {});
   function preview(src) {
     const img = document.createElement('img'); img.alt = 'Preview'; img.src = src;
     $('dropText').replaceChildren(img);
