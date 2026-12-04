@@ -149,14 +149,15 @@
   /* Event */
   .event{z-index:10;padding:9.75% 8% 0}
   @media(min-width:768px){.event{padding:7% 12% 0}}
-  .ev-vine{left:-14%;top:26%;margin-top:34.69%;width:32.88%;z-index:1}
+  .ev-vine{left:-21%;top:22%;margin-top:34.69%;width:32.88%;z-index:1}
+  .ev-vine img{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
   .ev-vine2{left:85.94%;top:-25%;margin-top:34.69%;width:16.74%;z-index:2}
-  .ev-bird{left:67.8%;top:-25%;margin-top:48.75%;width:46.71%;z-index:1}
-  @media(min-width:768px){.ev-vine{left:-3%;width:26%}.ev-vine2{left:90%;width:13%}.ev-bird{left:75%;width:36%}}
+  .ev-bird{left:75%;top:-25%;margin-top:48.75%;width:42%;z-index:1}
+  @media(min-width:768px){.ev-vine{left:-8%;width:22%}.ev-vine2{left:90%;width:13%}.ev-bird{left:79%;width:31%}}
   .ev-body{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center}
   .when-box{margin-top:24px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center;font-family:var(--bask);color:var(--olive)}
   @media(min-width:768px){.when-box{margin-top:32px;gap:28px}}
-  .when-box h3{font-weight:400;font-size:16px;line-height:1.375;text-transform:uppercase;color:var(--olive)}
+  .when-box h3{max-width:14em;font-weight:400;font-size:16px;line-height:1.375;text-transform:uppercase;color:var(--olive);text-wrap:balance}
   @media(min-width:768px){.when-box h3{font-size:20px}}
   .tday{display:flex;gap:25px;white-space:nowrap;font-size:14px;text-transform:uppercase;color:var(--maroon)}
   @media(min-width:768px){.tday{font-size:15px}}
@@ -169,7 +170,7 @@
   .cd h4{font-weight:400;font-size:15px;text-transform:uppercase;color:var(--olive)}
   .cd p{margin-top:8px;font-weight:600;font-size:15px;color:var(--maroon)}
   @media(min-width:768px){.cd h4,.cd p{font-size:17px}}
-  .cal-box{position:relative;width:100%;max-width:349px;margin:25px auto 0;aspect-ratio:349/341}
+  .cal-box{position:relative;width:88%;max-width:349px;margin:25px auto 0;aspect-ratio:349/341}
   @media(min-width:768px){.cal-box{max-width:470px}}
   .cal-box>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
   .cal-in{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10.78% 6% 11.89%}
@@ -194,7 +195,7 @@
   .venue-wrap{z-index:10;padding-top:8.6%}
   @media(min-width:768px){.venue-wrap{padding-top:5%}}
   .venue{display:flex;flex-direction:column;gap:12px;padding:0 11.7% 16px;text-align:center}
-  @media(min-width:768px){.venue{padding:0 14% 16px}}
+  @media(min-width:768px){.venue{padding:0 20% 16px}}
   .addr{margin:4px auto 0;max-width:280px;white-space:pre-line;text-transform:uppercase;font-family:var(--ubuntu);font-size:12px;color:var(--olive)}
   @media(min-width:768px){.addr{max-width:420px;font-size:14px}}
   .map{display:flex;flex-direction:column;align-items:center;gap:16px}
@@ -224,11 +225,11 @@
   .sched-wrap{z-index:10}
   .sc-bg{left:27.89%;top:0;margin-top:-2.27%;width:80.27%;z-index:-10;opacity:.2}
   .sc-bg img{aspect-ratio:1086/1448;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 45%,transparent 100%)}
-  .sc-vine{left:85.49%;top:-20%;margin-top:-4.76%;width:31.52%;z-index:1}
+  .sc-vine{left:91%;top:-20%;margin-top:-4.76%;width:28%;z-index:1}
   @media(min-width:768px){.sc-bg{width:62%}.sc-vine{width:24%}}
   .sched{position:relative;z-index:10;display:flex;flex-direction:column;gap:16px;padding:8.4% 16px 8%}
   @media(min-width:768px){.sched{gap:24px;padding:5% 16px}}
-  .tl{list-style:none;position:relative;margin:0 auto;width:100%;max-width:460px;display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);column-gap:24px;row-gap:32px;align-items:center}
+  .tl{list-style:none;position:relative;margin:0 auto;width:92%;max-width:460px;display:grid;grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);column-gap:24px;row-gap:32px;align-items:center}
   @media(min-width:768px){.tl{column-gap:32px;row-gap:40px}}
   .tl li{display:contents}
   .tl .t{position:relative;justify-self:end;padding-top:2px;font-family:var(--sans);font-size:16px;line-height:1.375;letter-spacing:.025em;font-variant-numeric:tabular-nums;color:var(--olive);white-space:nowrap}
