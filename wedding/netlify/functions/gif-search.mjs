@@ -1,5 +1,5 @@
 // GIF search for the GIF wall's picker (like the GIF button in Messenger).
-// GET ?q=party -> [{ id, thumb, url, w, h }]; with no q it returns trending GIFs.
+// GET ?q=party&offset=0 -> [{ id, thumb, url, w, h }] (36 at a time); with no q it returns wedding GIFs.
 // Needs a free GIPHY API key in the Netlify env var GIPHY_API_KEY (developers.giphy.com).
 const json = (body, status = 200, cache = "no-store") =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": cache } });
@@ -7,9 +7,12 @@ const json = (body, status = 200, cache = "no-store") =>
 export default async (req) => {
   const key = process.env.GIPHY_API_KEY;
   if (!key) return json({ error: "GIF search isn't set up yet." }, 503);
-  const q = (new URL(req.url).searchParams.get("q") || "").trim().slice(0, 50);
-  const api = new URL(q ? "https://api.giphy.com/v1/gifs/search" : "https://api.giphy.com/v1/gifs/trending");
-  api.search = new URLSearchParams({ api_key: key, limit: "24", rating: "pg", ...(q && { q, lang: "en" }) });
+  const params = new URL(req.url).searchParams;
+  // an empty search opens on wedding GIFs rather than random trending ones
+  const q = (params.get("q") || "").trim().slice(0, 50) || "wedding celebration";
+  const offset = String(Math.min(Math.max(parseInt(params.get("offset") || "0", 10) || 0, 0), 450));
+  const api = new URL("https://api.giphy.com/v1/gifs/search");
+  api.search = new URLSearchParams({ api_key: key, q, lang: "en", limit: "36", offset, rating: "pg" });
   try {
     const r = await fetch(api, { signal: AbortSignal.timeout(8000) });
     if (!r.ok) return json({ error: "GIF search is busy — try again." }, 502);
