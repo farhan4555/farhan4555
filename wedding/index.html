@@ -269,6 +269,11 @@
   .drop small{font-size:12px;opacity:.7}
   .drop img{max-height:180px;max-width:100%;border-radius:6px}
   .drop input{display:none}
+  .kbd{margin-top:16px;min-height:52px;padding:14px 16px;border:1px solid var(--maroon);border-radius:6px;background:rgba(255,255,255,.35);font-family:var(--sans);font-size:16px;color:var(--maroon);outline:none;overflow:hidden;caret-color:var(--maroon)}
+  .kbd:empty::before{content:attr(data-ph);color:color-mix(in srgb,#7d2732 60%,transparent);font-size:14px}
+  .kbd:focus{box-shadow:0 0 0 3px #7d273222}
+  .kbd img{max-height:120px;border-radius:4px}
+  .or{margin:10px 0 -6px;text-align:center;font-family:var(--sans);font-size:12px;color:var(--olive);opacity:.7}
   .gif-grid{margin:28px auto 0;max-width:600px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   @media(min-width:560px){.gif-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
   .gif{border:1px solid rgba(125,39,50,.28);border-radius:6px;background:rgba(255,255,255,.35);overflow:hidden}
@@ -567,9 +572,11 @@ Birulia, Mirpur Beribadh Road, Dhaka.</div>
     <p class="sub">Friends &amp; family — drop your favourite celebration GIFs for the couple</p>
     <form class="form" id="gifForm" novalidate>
       <input class="field" id="gifName" maxlength="60" placeholder="Enter your name*" autocomplete="name">
+      <div class="kbd" id="kbd" contenteditable="true" role="textbox" aria-label="Tap here, then pick a GIF from your keyboard or paste one" data-ph="⌨️ Tap here, then pick a GIF from your keyboard — or paste one"></div>
+      <div class="or">or</div>
       <label class="drop" id="drop">
         <input type="file" id="gifFile" accept="image/gif,image/webp,image/png,image/jpeg">
-        <span id="dropText">Tap to choose a GIF<br><small>or drag it here · GIF, WebP, PNG or JPG · up to 4 MB</small></span>
+        <span id="dropText">Choose a GIF from your photos<br><small>or drag it here · GIF, WebP, PNG or JPG · up to 4 MB</small></span>
       </label>
       <div class="bar" style="justify-content:flex-end"><button type="submit" class="send" id="gifSend">Upload GIF</button></div>
       <p class="note" id="gifNote" role="status"></p>
@@ -770,14 +777,60 @@ Birulia, Mirpur Beribadh Road, Dhaka.</div>
     try { renderGifs(await api('/api/gifs')); }
     catch { gifShared = false; renderGifs([]); gifNote.textContent = 'The GIF wall goes live once the invitation is online.'; }
   }
+  const DROP_HTML = 'Choose a GIF from your photos<br><small>or drag it here · GIF, WebP, PNG or JPG · up to 4 MB</small>';
+  const GIF_HOSTS = ['giphy.com', 'tenor.com', 'tenor.googleapis.com'];
+  let chosenUrl = null;
+  const kbd = $('kbd');
+  function preview(src) {
+    const img = document.createElement('img'); img.alt = 'Preview'; img.src = src;
+    $('dropText').replaceChildren(img);
+    gifNote.textContent = 'GIF ready — tap Upload GIF 🎉';
+  }
   function choose(f) {
     if (!f) return;
     if (!OK_TYPES.includes(f.type)) { gifNote.textContent = 'Please pick a GIF, WebP, PNG or JPG.'; return; }
     if (f.size > 4 * 1024 * 1024) { gifNote.textContent = 'That file is over 4 MB — please pick a smaller GIF.'; return; }
-    chosen = f; gifNote.textContent = '';
-    const img = document.createElement('img'); img.alt = 'Preview'; img.src = URL.createObjectURL(f);
-    $('dropText').replaceChildren(img);
+    chosen = f; chosenUrl = null;
+    preview(URL.createObjectURL(f));
   }
+  function chooseUrl(raw) {
+    let u;
+    try { u = new URL(raw); } catch { return false; }
+    if (u.protocol !== 'https:' || !GIF_HOSTS.some(h => u.hostname === h || u.hostname.endsWith('.' + h))) return false;
+    chosenUrl = u.href; chosen = null;
+    preview(u.href);
+    return true;
+  }
+  // a keyboard GIF can arrive as a pasted file, as HTML with an <img>, as a link, or as an <img> typed into the box
+  async function fromImgSrc(src) {
+    if (!src) return false;
+    if (/^(data|blob):/.test(src)) {
+      try { const blob = await (await fetch(src)).blob(); choose(new File([blob], 'keyboard.gif', { type: blob.type || 'image/gif' })); return true; } catch { return false; }
+    }
+    return chooseUrl(src);
+  }
+  kbd.addEventListener('paste', async e => {
+    e.preventDefault();
+    const dt = e.clipboardData;
+    const f = [...(dt?.files || [])].find(x => x.type.startsWith('image/'));
+    if (f) { choose(f); return; }
+    const html = dt?.getData('text/html') || '';
+    const m = html.match(/<img[^>]+src=["']([^"']+)["']/i);
+    if (m && await fromImgSrc(m[1])) return;
+    const text = (dt?.getData('text/plain') || '').trim();
+    if (text && chooseUrl(text)) return;
+    gifNote.textContent = "That didn't look like a GIF — try picking one from the keyboard's GIF button.";
+  });
+  kbd.addEventListener('drop', e => { e.preventDefault(); choose(e.dataTransfer.files[0]); });
+  kbd.addEventListener('input', async () => {
+    const img = kbd.querySelector('img');
+    const text = kbd.textContent.trim();
+    kbd.replaceChildren();
+    if (img && await fromImgSrc(img.getAttribute('src'))) return;
+    if (text && chooseUrl(text)) return;
+    if (img || text) gifNote.textContent = "Please pick a GIF from your keyboard's GIF button, or paste one.";
+  });
+  function resetPicker() { chosen = null; chosenUrl = null; fileIn.value = ''; kbd.replaceChildren(); $('dropText').innerHTML = DROP_HTML; }
   fileIn.addEventListener('change', () => choose(fileIn.files[0]));
   ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
   ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
@@ -786,14 +839,14 @@ Birulia, Mirpur Beribadh Road, Dhaka.</div>
     e.preventDefault();
     const name = $('gifName').value.trim();
     if (!name) { gifNote.textContent = 'Please add your name.'; return; }
-    if (!chosen) { gifNote.textContent = 'Please choose a GIF first.'; return; }
+    if (!chosen && !chosenUrl) { gifNote.textContent = 'Please choose a GIF first.'; return; }
     if (!gifShared) { gifNote.textContent = 'The GIF wall goes live once the invitation is online.'; return; }
     const btn = $('gifSend'); btn.disabled = true; gifNote.textContent = 'Uploading…';
     try {
-      const fd = new FormData(); fd.append('name', name); fd.append('file', chosen);
+      const fd = new FormData(); fd.append('name', name);
+      if (chosen) fd.append('file', chosen); else fd.append('url', chosenUrl);
       await api('/api/gifs', { method: 'POST', body: fd });
-      chosen = null; fileIn.value = '';
-      $('dropText').innerHTML = 'Tap to choose a GIF<br><small>or drag it here · GIF, WebP, PNG or JPG · up to 4 MB</small>';
+      resetPicker();
       gifNote.textContent = 'Uploaded! 🎉';
       await loadGifs();
     } catch (err) { gifNote.textContent = err.user ? err.message : 'Upload failed — please try again.'; }
