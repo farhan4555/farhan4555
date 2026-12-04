@@ -649,20 +649,6 @@ Birulia, Mirpur Beribadh Road, Dhaka.</div>
     p.innerHTML = flowerSvg(petalColors[i % 4]);
     env.appendChild(p);
   }
-  function chime() {
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const tone = (f, t, g) => {
-        const o = ctx.createOscillator(), v = ctx.createGain();
-        o.type = 'sine'; o.frequency.value = f;
-        v.gain.setValueAtTime(g, ctx.currentTime + t);
-        v.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + t + 1.8);
-        o.connect(v).connect(ctx.destination); o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 1.9);
-      };
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i * .1, .035 - .005 * i));
-      [1567.98, 2093].forEach((f, i) => tone(f, .35 + i * .1, .02));
-    } catch (e) {}
-  }
   function burst() {
     const colors = ['#e49ab0', '#d4778f', '#f6c6d2', '#c8a15a', '#ffffff'];
     for (let i = 0; i < 32; i++) {
@@ -679,7 +665,7 @@ Birulia, Mirpur Beribadh Road, Dhaka.</div>
   let opened = false;
   function openInvite() {
     if (opened) return; opened = true;
-    chime(); startMusic();
+    startMusic();
     seal.classList.add('break');
     const ring = document.createElement('div'); ring.className = 'seal-ring'; card.appendChild(ring);
     setTimeout(() => { if (!reduce) burst(); card.classList.add('away'); }, 500);
