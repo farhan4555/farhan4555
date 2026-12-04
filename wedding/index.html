@@ -269,6 +269,17 @@
   .drop small{font-size:12px;opacity:.7}
   .drop img{max-height:180px;max-width:100%;border-radius:6px}
   .drop input{display:none}
+  .kbd-row{display:flex;gap:8px;align-items:stretch;margin-top:16px}
+  .kbd-row .kbd{flex:1;margin-top:0}
+  .gif-btn{flex:none;min-width:58px;border:1px solid var(--maroon);border-radius:6px;background:var(--maroon);color:#fff;font:700 14px/1 var(--sans);letter-spacing:.06em;cursor:pointer}
+  .gif-btn[aria-expanded="true"]{background:transparent;color:var(--maroon)}
+  .picker{margin-top:10px;padding:10px;border:1px solid color-mix(in srgb,#7d2732 35%,transparent);border-radius:8px;background:rgba(255,255,255,.45)}
+  .picker .field{margin:0}
+  .pick-grid{margin-top:10px;height:260px;overflow-y:auto;columns:3 90px;column-gap:6px;overscroll-behavior:contain}
+  .pick-grid button{display:block;width:100%;margin:0 0 6px;padding:0;border:0;border-radius:4px;overflow:hidden;background:#7d273214;cursor:pointer;break-inside:avoid}
+  .pick-grid img{display:block;width:100%;height:auto}
+  .pick-grid p{column-span:all;font:13px var(--sans);color:var(--olive);text-align:center;padding:20px 0}
+  .powered{margin-top:6px;font:10px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--olive);opacity:.7;text-align:right}
   .kbd{margin-top:16px;min-height:52px;padding:14px 16px;border:1px solid var(--maroon);border-radius:6px;background:rgba(255,255,255,.35);font-family:var(--sans);font-size:16px;color:var(--maroon);outline:none;overflow:hidden;caret-color:var(--maroon)}
   .kbd:empty::before{content:attr(data-ph);color:color-mix(in srgb,#7d2732 60%,transparent);font-size:14px}
   .kbd:focus{box-shadow:0 0 0 3px #7d273222}
@@ -572,7 +583,15 @@ Birulia, Mirpur Beribadh Road, Dhaka.</div>
     <p class="sub">Friends &amp; family — drop your favourite celebration GIFs for the couple</p>
     <form class="form" id="gifForm" novalidate>
       <input class="field" id="gifName" maxlength="60" placeholder="Enter your name*" autocomplete="name">
-      <div class="kbd" id="kbd" contenteditable="true" role="textbox" aria-label="Tap here, then pick a GIF from your keyboard or paste one" data-ph="⌨️ Tap here, then pick a GIF from your keyboard — or paste one"></div>
+      <div class="kbd-row">
+        <div class="kbd" id="kbd" contenteditable="true" role="textbox" aria-label="Tap here, then pick a GIF from your keyboard or paste one" data-ph="Tap here &amp; send a GIF from your keyboard"></div>
+        <button type="button" class="gif-btn" id="gifBtn" aria-expanded="false" aria-controls="picker" hidden>GIF</button>
+      </div>
+      <div class="picker" id="picker" hidden>
+        <input class="field" id="gifQ" type="search" placeholder="Search GIFs — wedding, dance, congrats…" autocomplete="off" enterkeyhint="search">
+        <div class="pick-grid" id="pickGrid"></div>
+        <p class="powered">Powered by GIPHY</p>
+      </div>
       <div class="or">or</div>
       <label class="drop" id="drop">
         <input type="file" id="gifFile" accept="image/gif,image/webp,image/png,image/jpeg">
@@ -781,6 +800,41 @@ Birulia, Mirpur Beribadh Road, Dhaka.</div>
   const GIF_HOSTS = ['giphy.com', 'tenor.com', 'tenor.googleapis.com'];
   let chosenUrl = null;
   const kbd = $('kbd');
+  // like a chat app: once your name is in, a GIF from the keyboard or the picker posts straight away
+  function sendIfReady() {
+    if (!$('gifName').value.trim() || !gifShared || (!chosen && !chosenUrl)) return false;
+    $('gifForm').requestSubmit(); return true;
+  }
+  /* ---- in-page GIF search, like the GIF button in Messenger ---- */
+  const gifBtn = $('gifBtn'), picker = $('picker'), gifQ = $('gifQ'), pickGrid = $('pickGrid');
+  let searchSeq = 0, searchTimer;
+  async function searchGifs(q) {
+    const seq = ++searchSeq;
+    pickGrid.innerHTML = '<p>Loading…</p>';
+    let items;
+    try { items = await api('/api/gif-search?q=' + encodeURIComponent(q)); } catch { items = null; }
+    if (seq !== searchSeq) return;
+    if (!items) { pickGrid.innerHTML = '<p>GIF search is busy — try again.</p>'; return; }
+    if (!items.length) { pickGrid.innerHTML = '<p>No GIFs found — try another word.</p>'; return; }
+    pickGrid.replaceChildren(...items.map(g => {
+      const b = document.createElement('button'); b.type = 'button';
+      const img = document.createElement('img'); img.src = g.thumb; img.alt = 'GIF'; img.loading = 'lazy';
+      img.width = g.w; img.height = g.h; b.append(img);
+      b.addEventListener('click', () => {
+        if (chooseUrl(g.url)) { picker.hidden = true; gifBtn.setAttribute('aria-expanded', 'false'); sendIfReady() || $('drop').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      });
+      return b;
+    }));
+  }
+  gifBtn.addEventListener('click', () => {
+    const open = picker.hidden;
+    picker.hidden = !open; gifBtn.setAttribute('aria-expanded', String(open));
+    if (open) { if (!pickGrid.children.length) searchGifs(gifQ.value.trim()); gifQ.focus({ preventScroll: true }); }
+  });
+  gifQ.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => searchGifs(gifQ.value.trim()), 350); });
+  gifQ.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(searchTimer); searchGifs(gifQ.value.trim()); gifQ.blur(); } });
+  // show the GIF button only when search is set up on the live site
+  api('/api/gif-search?q=').then(items => { if (Array.isArray(items)) gifBtn.hidden = false; }).catch(() => {});
   function preview(src) {
     const img = document.createElement('img'); img.alt = 'Preview'; img.src = src;
     $('dropText').replaceChildren(img);
@@ -788,8 +842,8 @@ Birulia, Mirpur Beribadh Road, Dhaka.</div>
   }
   function choose(f) {
     if (!f) return;
-    if (!OK_TYPES.includes(f.type)) { gifNote.textContent = 'Please pick a GIF, WebP, PNG or JPG.'; return; }
-    if (f.size > 4 * 1024 * 1024) { gifNote.textContent = 'That file is over 4 MB — please pick a smaller GIF.'; return; }
+    if (!OK_TYPES.includes(f.type)) { chosen = null; chosenUrl = null; gifNote.textContent = 'Please pick a GIF, WebP, PNG or JPG.'; return; }
+    if (f.size > 4 * 1024 * 1024) { chosen = null; chosenUrl = null; gifNote.textContent = 'That file is over 4 MB — please pick a smaller GIF.'; return; }
     chosen = f; chosenUrl = null;
     preview(URL.createObjectURL(f));
   }
@@ -813,12 +867,12 @@ Birulia, Mirpur Beribadh Road, Dhaka.</div>
     e.preventDefault();
     const dt = e.clipboardData;
     const f = [...(dt?.files || [])].find(x => x.type.startsWith('image/'));
-    if (f) { choose(f); return; }
+    if (f) { choose(f); sendIfReady(); return; }
     const html = dt?.getData('text/html') || '';
     const m = html.match(/<img[^>]+src=["']([^"']+)["']/i);
-    if (m && await fromImgSrc(m[1])) return;
+    if (m && await fromImgSrc(m[1])) { sendIfReady(); return; }
     const text = (dt?.getData('text/plain') || '').trim();
-    if (text && chooseUrl(text)) return;
+    if (text && chooseUrl(text)) { sendIfReady(); return; }
     gifNote.textContent = "That didn't look like a GIF — try picking one from the keyboard's GIF button.";
   });
   kbd.addEventListener('drop', e => { e.preventDefault(); choose(e.dataTransfer.files[0]); });
@@ -826,8 +880,8 @@ Birulia, Mirpur Beribadh Road, Dhaka.</div>
     const img = kbd.querySelector('img');
     const text = kbd.textContent.trim();
     kbd.replaceChildren();
-    if (img && await fromImgSrc(img.getAttribute('src'))) return;
-    if (text && chooseUrl(text)) return;
+    if (img && await fromImgSrc(img.getAttribute('src'))) { sendIfReady(); return; }
+    if (text && chooseUrl(text)) { sendIfReady(); return; }
     if (img || text) gifNote.textContent = "Please pick a GIF from your keyboard's GIF button, or paste one.";
   });
   function resetPicker() { chosen = null; chosenUrl = null; fileIn.value = ''; kbd.replaceChildren(); $('dropText').innerHTML = DROP_HTML; }
