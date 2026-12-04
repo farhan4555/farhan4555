@@ -278,11 +278,11 @@
   .gif-btn[aria-expanded="true"]{background:transparent;color:var(--maroon)}
   .picker{margin-top:10px;padding:10px;border:1px solid color-mix(in srgb,#7d2732 35%,transparent);border-radius:8px;background:rgba(255,255,255,.45)}
   .picker .field{margin:0}
-  .pick-grid{margin-top:10px;height:min(440px,58vh);overflow-y:auto;columns:3;column-gap:6px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-  @media(min-width:560px){.pick-grid{columns:4}}
-  .pick-grid button{display:block;width:100%;margin:0 0 6px;padding:0;border:0;border-radius:4px;overflow:hidden;background:#7d273214;cursor:pointer;break-inside:avoid}
-  .pick-grid img{display:block;width:100%;height:auto}
-  .pick-grid p{column-span:all;font:13px var(--sans);color:var(--olive);text-align:center;padding:20px 0}
+  .pick-grid{margin-top:10px;height:min(440px,58vh);overflow-y:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:max-content;gap:6px;align-content:start;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  @media(min-width:560px){.pick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .pick-grid button{display:block;aspect-ratio:1;padding:0;border:0;border-radius:4px;overflow:hidden;background:#7d273214;cursor:pointer}
+  .pick-grid img{display:block;width:100%;height:100%;object-fit:cover}
+  .pick-grid p{grid-column:1/-1;font:13px var(--sans);color:var(--olive);text-align:center;padding:20px 0}
   .chips{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .chips::-webkit-scrollbar{display:none}
   .chips button{flex:none;border:1px solid color-mix(in srgb,#7d2732 45%,transparent);border-radius:999px;padding:5px 12px;background:transparent;color:var(--maroon);font:13px var(--sans);cursor:pointer}
