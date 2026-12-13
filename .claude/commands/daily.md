@@ -1,5 +1,5 @@
 ---
-description: Run today's Podsnips clipping batch (scan, clip, post, submit, log)
+description: Run today's Podsnips clipping batch across 4 campaigns (scan, clip, post, submit, log)
 ---
 You are running the daily Podsnips clipping batch for Farhan. Farhan is the advisor; you do the work in his logged-in Chrome.
 Playbook: https://claude.ai/artifact/R8T7fXbKikMpJrYCwguxds . Tools: clipper/README.md.
@@ -11,10 +11,14 @@ Do these in order and keep going without asking, except where marked STOP:
 0. **Pending items first.** Finish anything STATUS.md lists as pending (unscheduled clips, unsubmitted links, deletions) before new work.
 
 1. **Status first.** Open the tracker sheet and the Podsnips TikTok profile. Record current views for every clip posted in the last 7 days (fill the 24h / 7d columns). Check Content Rewards → submissions for approvals, rejections (with reasons) and earnings.
-2. **Pick today's campaign.** Run `python3 clipper/scan_campaigns.py campaigns.csv`. Prefer campaigns that fit Podsnips (podcasts, interviews, tech/AI, business), pay on TikTok, have budget left, are accepting clips, and allow Canada. Re-use a joined campaign if it still has budget; otherwise join the best new one. Read the full brief and rules.
-3. **Make 2 clips.** Download the campaign's provided footage. Find the 2 strongest 20–45 s moments (hook in the first 2 s, clear payoff). Run `make_clip.py --model medium` with an accurate hook. Read the transcript and fix any wrong caption words. Never invent or exaggerate claims.
-4. **Post clip A now.** TikTok @getpodsnips: caption + 3–5 hashtags + #ad, Content disclosure → Branded content ON. Then within 30 minutes submit the link to the campaign in Content Rewards. Cross-post to YouTube Shorts on the **PodSnips** channel (never the personal FARHAN SHEIKH channel), with "Includes paid promotion" ticked.
-5. **Clip B:** if the campaign allows, post it at least 2 hours later only if this session is still running; otherwise save it to `clips/queue/` and post it first thing in the next /daily run.
+2. **Keep a portfolio of 4 active campaigns.** STATUS.md lists the portfolio. Run `python3 clipper/scan_campaigns.py campaigns.csv`. Drop any campaign that is out of budget, paused, or got 10+ clips without one passing 1,000 views. Fill empty slots with the best new campaigns that fit Podsnips (podcasts, interviews, tech/AI, business), are accepting clips, allow Canada, and have budget left. Join them and read each full brief. Note in STATUS.md which platforms each campaign pays on.
+3. **Make 1 clip per campaign (4 clips).** Use each campaign's provided footage. Pick the strongest 20–45 s moment (hook in the first 2 s, clear payoff). Run `make_clip.py --model base`, then read the transcript and fix wrong caption words by hand. Use `--model medium` only if many words are wrong. Each campaign gets its own edit: never submit the same edit to two campaigns. Never invent or exaggerate claims.
+4. **Post and submit in rounds, right away (no scheduling).** For each clip, one campaign at a time:
+   - Post now on every platform that campaign pays on: TikTok @getpodsnips (Branded content ON, #ad), Instagram Reels (paid partnership label, #ad) once connected, YouTube Shorts on the **PodSnips** channel ("Includes paid promotion" ticked; check the channel picker first).
+   - Submit each paying link to that campaign in Content Rewards straight after posting, well inside the 30-minute window.
+   - If YouTube doesn't pay for that campaign, still cross-post there for channel growth, but don't submit it.
+   - Wait about 20–30 minutes before posting the next campaign's clip, so posts don't compete. Keep TikTok to at most 6 posts a day.
+5. **Leftovers:** any clip not posted this run goes into `clips/queue/` and STATUS.md, to be posted first next run.
 6. **Log** every post in the tracker: date, campaign, platform, link, hook, length (s), status.
 7. **Save state** to STATUS.md: every clip with its file, links, post/schedule times, submission status, plus the tracker link and what is pending.
 8. **Report** to Farhan in under 10 lines: what was posted (links), views so far, approvals/rejections, money earned/pending, and anything he must do.

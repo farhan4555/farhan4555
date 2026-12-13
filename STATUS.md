@@ -4,6 +4,15 @@ Updated by /daily at the end of every run. Read this first in a new session.
 
 Tracker sheet: (link pending: created in Google Drive on Dec 12, may be empty)
 
+## Campaign portfolio (4 slots)
+| Slot | Campaign | Rate per 1K | Pays on | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Instinct AI – Noah Shinn Interview (Clipping Culture) | up to $1.50 | TikTok, Instagram | Joined. Quality first. Tier 3 countries not paid |
+| 2 | Alan Frei Clipping (business podcast) | $2.00 | TikTok, YouTube, Instagram | Join. Tag @alanfrei, put https://shop.alanfrei.com in caption only. Tier 1 + Europe incl. CA |
+| 3 | TestMu Conference 2026: Session Clips (AI/software talks) | $3.00 | TikTok, Instagram, YouTube, X | Join. $1,000 budget, check rules |
+| 4 | Gurudev Podcast Clipping (Clip Farm) | $1.25 | Instagram, YouTube, X (not TikTok) | Join once Instagram is connected; YouTube pays now |
+| Backup | Hintora.ai Clipping | $2.00 | TikTok, Instagram | AI tool footage provided |
+
 ## Clips
 | # | Hook | Campaign | TikTok | YouTube (PodSnips) | Submitted to Content Rewards |
 | --- | --- | --- | --- | --- | --- |
@@ -12,6 +21,7 @@ Tracker sheet: (link pending: created in Google Drive on Dec 12, may be empty)
 | 2 | Why ads won't work for AI assistants | Instinct AI – Noah Shinn | Not uploaded; schedule Dec 13 6:00 PM MT | Private draft, title set; schedule Dec 13 6:00 PM MT | No |
 
 ## Pending
+- Join Alan Frei, TestMu and Gurudev campaigns; connect Podsnips Instagram (and YouTube) in Content Rewards → Settings → Accounts so more platforms can be submitted.
 - Move clip files from /private/tmp/claude-501/s/155553236721/scratchpad/clips/ into clips/ in this repo.
 - Finish clip 2 on YouTube and TikTok (6:00 PM MT Dec 13, Branded content + #ad).
 - Delete private duplicate of clip 1 on personal FARHAN SHEIKH channel: youtube.com/shorts/W77cwyCMyfA
