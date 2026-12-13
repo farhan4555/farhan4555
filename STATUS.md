@@ -21,14 +21,18 @@ Tracker sheet: (link pending: created in Google Drive on Dec 12, may be empty)
 | 2 | Why ads won't work for AI assistants | Instinct AI – Noah Shinn | Not uploaded; schedule Dec 13 6:00 PM MT | Private draft, title set; schedule Dec 13 6:00 PM MT | No |
 
 ## Pending
-- Join Alan Frei, TestMu and Gurudev campaigns; connect Podsnips Instagram (and YouTube) in Content Rewards → Settings → Accounts so more platforms can be submitted.
+- Join Alan Frei, TestMu and Gurudev campaigns.
 - Move clip files from /private/tmp/claude-501/s/155553236721/scratchpad/clips/ into clips/ in this repo.
 - Finish clip 2 on YouTube and TikTok (6:00 PM MT Dec 13, Branded content + #ad).
 - Delete private duplicate of clip 1 on personal FARHAN SHEIKH channel: youtube.com/shorts/W77cwyCMyfA
 - Fill tracker sheet and put its link above.
 - Submit clip 3 (after 12:00 PM) and clip 2 (after 6:00 PM) TikTok links to the campaign.
 
+## Accounts
+Podsnips TikTok (@getpodsnips), Instagram and YouTube (PodSnips channel) are all connected in Content Rewards (confirmed Dec 13). X is not connected.
+
 ## Rules learned
+- Platform choice per campaign: post and submit on every connected platform the campaign pays on. Cross-post (without submitting) to other connected platforms only for growth.
 - Instinct AI campaign pays TikTok + Instagram only, not YouTube.
 - Always confirm YouTube Studio channel picker shows PodSnips before uploading.
 - Keep the Mac awake; sleep disconnects the Chrome extension.
