@@ -17,15 +17,15 @@ Tracker sheet: https://docs.google.com/spreadsheets/d/1J0fUQ5dLEiGsX2QUsCHgwgOtg
 | # | Hook | Campaign | TikTok | YouTube (PodSnips) | Submitted to Content Rewards |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Her AI caught a phishing attack before dinner | Instinct AI – Noah Shinn | Live: tiktok.com/@getpodsnips/video/7718600158975511814 | Live: youtube.com/shorts/djucXEqucNU | Yes |
-| 3 | He says you won't need apps anymore | Instinct AI – Noah Shinn | Scheduled Dec 13 12:00 PM MT (TikTok Studio shows 1:00 PM because Chrome's clock is +1h; see Rules) | Scheduled Dec 13 12:00 PM MT: youtube.com/shorts/NPqxDHqxwVA | No, submit within 30 min of going live |
-| 2 | Why ads won't work for AI assistants | Instinct AI – Noah Shinn | Not uploaded; post ~2:00 PM MT Dec 13 from clips/clip2.mp4 (re-cut Dec 13, 27.7 s) | Old 0:29 draft exists (title only); post the new clips/clip2.mp4 as a new Short ~2:00 PM MT | No |
+| 3 | He says you won't need apps anymore | Instinct AI – Noah Shinn | Scheduled Dec 13 1:00 PM Alberta time (UTC-6; TikTok Studio confirms) | Scheduled Dec 13 1:00 PM Alberta time (confirmed in Studio): youtube.com/shorts/NPqxDHqxwVA | No, submit within 30 min of going live |
+| 2 | Why ads won't work for AI assistants | Instinct AI – Noah Shinn | Not uploaded; post ~3:00 PM Alberta time Dec 13 from clips/clip2.mp4 (re-cut Dec 13, 27.7 s) | Old 0:29 draft exists (title only); post the new clips/clip2.mp4 as a new Short ~3:00 PM Alberta time | No |
 
 ## Pending
 - Join Alan Frei, TestMu and Gurudev campaigns.
 - (done Dec 13) clip 2 re-cut into clips/clip2.mp4; footage in clips/src/instinct_full.mp4 (youtube MfE0eOAo1CI). Old scratchpad clips were gone.
-- Post clip 2 on TikTok (Branded content ON) and YouTube Shorts (paid promotion) ~2:00 PM MT Dec 13, then submit the TikTok link within 30 min.
+- Post clip 2 on TikTok (Branded content ON) and YouTube Shorts (paid promotion) ~3:00 PM Alberta time Dec 13, then submit the TikTok link within 30 min.
 - Private duplicate of clip 1 (youtube.com/shorts/W77cwyCMyfA): Farhan will delete it from his other Mac. Leave it alone.
-- Submit clip 3 (after 12:00 PM) and clip 2 (after 6:00 PM) TikTok links to the campaign.
+- Submit clip 3 (after 1:00 PM) and clip 2 (after 6:00 PM) TikTok links to the campaign.
 
 ## Accounts
 Podsnips TikTok (@getpodsnips), Instagram and YouTube (PodSnips channel) are all connected in Content Rewards (confirmed Dec 13). X is not connected.
@@ -37,7 +37,7 @@ Podsnips TikTok (@getpodsnips), Instagram and YouTube (PodSnips channel) are all
 - Instinct AI campaign pays TikTok + Instagram only, not YouTube.
 - Always confirm YouTube Studio channel picker shows PodSnips before uploading.
 - Keep the Mac awake; sleep disconnects the Chrome extension.
-- Chrome's clock/timezone is +1h wrong (reports MDT, GMT-6, in December). The Mac clock (`date`) is real Mountain time (MST). TikTok Studio times display +1h: 1:00 PM there = 12:00 PM MT. Trust `date`.
+- Time: Alberta is on permanent UTC-6 since Nov 2026 (confirmed by Farhan Dec 13). Chrome and TikTok Studio times were correct; the Mac's tz data was outdated and is now set to America/Regina (UTC-6). If `date` and Chrome disagree, the right UTC offset is -06:00.
 - Homebrew's plain ffmpeg has no libass, so make_clip.py's captions fail. Install `ffmpeg-full` (keg-only) and run with PATH=/opt/homebrew/opt/ffmpeg-full/bin:$PATH. setup.sh should install ffmpeg-full.
 - Never leave the YouTube Studio channel picker on another channel: it is on PodSnips now (verified Dec 13).
 - Instagram: Farhan decided (Dec 13) to skip Instagram for clips 1-3. From Dec 14, /daily also posts new clips on Reels (paid partnership label, #ad) and submits on campaigns that pay Instagram.
