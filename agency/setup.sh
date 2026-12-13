@@ -21,6 +21,9 @@ if ! command -v claude >/dev/null && [ ! -x "$HOME/.local/bin/claude" ]; then
   curl -fsSL https://claude.ai/install.sh | bash
 fi
 grep -q '.local/bin' "$HOME/.zprofile" 2>/dev/null || echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$HOME/.zprofile"
+# make `python3` mean Homebrew's python3.12 (which has faster-whisper), ahead of Apple's python3
+mkdir -p "$HOME/.local/bin"
+ln -sf /opt/homebrew/bin/python3.12 "$HOME/.local/bin/python3"
 
 echo "== 4/6 Repo"
 mkdir -p "$HOME/agency"
