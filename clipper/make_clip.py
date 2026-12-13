@@ -2,14 +2,16 @@
 """Turn a moment of a long video into a vertical short.
 
 Output: 1080x1920 MP4 with
-  - the source scaled to fit the width over a blurred, zoomed copy of itself
+  - a 9:16 layout (--layout): "vertical" full-screen crop that follows the active speaker,
+    "split" two speakers stacked, or "blur" the full 16:9 frame over a blurred copy.
+    "auto" (default) uses vertical when faces are found, blur otherwise.
   - a hook title bar at the top
   - word-by-word burned-in captions (current word highlighted), timed by Whisper
 
 Usage:
   python3 make_clip.py SOURCE --start 12:30 --end 13:05 --hook "He turned down $1M" -o out.mp4
   SOURCE may be a local file or a URL yt-dlp can download.
-  Optional: --crop face   (crop the centre of the frame to fill 9:16 instead of fitting it)
+  Optional: --layout auto|vertical|split|blur
             --model small (Whisper model size: tiny/base/small/medium)
 """
 import argparse
@@ -66,7 +68,7 @@ def esc(text: str) -> str:
     return text.replace("\\", "").replace("{", "(").replace("}", ")")
 
 
-def build_ass(words, hook: str, duration: float, path: str, per_line: int = 3):
+def build_ass(words, hook: str, duration: float, path: str, per_line: int = 3, cap_align: int = 2, cap_margin: int = 760, hook_secs: float = 4.0):
     """Captions in groups of `per_line` words; the spoken word is yellow and slightly larger."""
     head = f"""[Script Info]
 ScriptType: v4.00+
@@ -76,15 +78,16 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{FONT},86,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,2,60,60,560,1
-Style: Hook,{FONT},64,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,100,0,0,3,18,0,8,70,70,190,1
+Style: Cap,{FONT},86,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,{cap_align},80,160,{cap_margin},1
+Style: Hook,{FONT},64,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,100,0,0,3,18,0,8,80,160,290,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     lines = []
     if hook:
-        lines.append(f"Dialogue: 1,{ass_time(0)},{ass_time(duration)},Hook,,0,0,0,,{esc(hook)}")
+        hook_end = duration if hook_secs <= 0 else min(duration, hook_secs)
+        lines.append(f"Dialogue: 1,{ass_time(0)},{ass_time(hook_end)},Hook,,0,0,0,,{esc(hook)}")
     groups = [words[i:i + per_line] for i in range(0, len(words), per_line)]
     for g in groups:
         for j, w in enumerate(g):
@@ -122,7 +125,8 @@ def main():
     ap.add_argument("--start", required=True)
     ap.add_argument("--end", required=True)
     ap.add_argument("--hook", default="")
-    ap.add_argument("--crop", choices=["fit", "face"], default="fit")
+    ap.add_argument("--layout", choices=["auto", "vertical", "split", "blur"], default="auto")
+    ap.add_argument("--hook-secs", type=float, default=4.0, help="seconds the hook bar shows (0 = whole clip)")
     ap.add_argument("--model", default="small")
     ap.add_argument("-o", "--out", default="clip.mp4")
     a = ap.parse_args()
@@ -134,24 +138,32 @@ def main():
                          "-of", "csv=p=0", cut]).stdout.strip())
         words = transcribe(cut, a.model)
         ass = os.path.join(work, "caps.ass")
-        build_ass(words, a.hook, dur, ass)
-        if a.crop == "face":
-            vf = f"scale=-2:{H},crop={W}:{H},ass={ass}"
-            fc = None
+        enc = ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+               "-c:a", "aac", "-b:a", "160k", "-r", "30", "-movflags", "+faststart", a.out]
+        layout, people = a.layout, 0
+        if layout != "blur":
+            try:
+                import reframe
+                info = reframe.analyse(cut)
+                if layout == "auto":
+                    layout = "vertical" if reframe.face_ratio(info) >= 0.3 else "blur"
+            except ImportError as e:
+                print(f"reframe unavailable ({e}); using blur layout", file=sys.stderr)
+                layout = "blur"
+        if layout == "split":
+            build_ass(words, a.hook, dur, ass, cap_align=5, cap_margin=0, hook_secs=a.hook_secs)  # captions on the seam
+        else:
+            build_ass(words, a.hook, dur, ass, hook_secs=a.hook_secs)
+        if layout in ("vertical", "split"):
+            tail = ["-i", cut, "-map", "0:v", "-map", "1:a?", "-vf", f"ass={ass}", "-shortest"] + enc
+            layout, people = reframe.render(cut, info, layout, W, H, tail)
         else:
             fc = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:5,eq=brightness=-0.15[bg];"
                   f"[0:v]scale={W}:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2-80,ass={ass}[v]")
-        cmd = ["ffmpeg", "-y", "-i", cut]
-        if fc:
-            cmd += ["-filter_complex", fc, "-map", "[v]", "-map", "0:a?"]
-        else:
-            cmd += ["-vf", vf]
-        cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-                "-c:a", "aac", "-b:a", "160k", "-r", "30", "-movflags", "+faststart", a.out]
-        run(cmd)
+            run(["ffmpeg", "-y", "-i", cut, "-filter_complex", fc, "-map", "[v]", "-map", "0:a?"] + enc)
         with open(os.path.splitext(a.out)[0] + ".txt", "w") as f:
             f.write(" ".join(w["word"].strip() for w in words))
-    print(f"wrote {a.out} ({dur:.1f}s, {len(words)} words)")
+    print(f"wrote {a.out} ({dur:.1f}s, {len(words)} words, layout={layout}, people={people})")
 
 
 if __name__ == "__main__":

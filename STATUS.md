@@ -32,6 +32,8 @@ Tracker sheet: (link pending: created in Google Drive on Dec 12, may be empty)
 Podsnips TikTok (@getpodsnips), Instagram and YouTube (PodSnips channel) are all connected in Content Rewards (confirmed Dec 13). X is not connected.
 
 ## Rules learned
+- Layout (research Dec 13): full-screen vertical that follows the speaker is the default for podcast clips; split for rapid back-and-forth; blurred frame only for trailers, gameplay, screens, wide shots. Borders/letterboxing alone don't count as original edits on Instagram.
+- A/B test running: for the next 6 podcast clips, alternate vertical and blur for the same campaign; compare average % watched and 2-second hold in TikTok Studio analytics. /weekly decides the winner.
 - Platform choice per campaign: post and submit on every connected platform the campaign pays on. Cross-post (without submitting) to other connected platforms only for growth.
 - Instinct AI campaign pays TikTok + Instagram only, not YouTube.
 - Always confirm YouTube Studio channel picker shows PodSnips before uploading.

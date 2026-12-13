@@ -14,7 +14,7 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 echo "== 2/6 Video and Python tools"
 brew install ffmpeg python@3.12 git
 brew install --cask google-chrome || true
-python3.12 -m pip install --user --upgrade --break-system-packages faster-whisper yt-dlp numpy
+python3.12 -m pip install --user --upgrade --break-system-packages faster-whisper yt-dlp numpy "opencv-python-headless<5"
 
 echo "== 3/6 Claude Code"
 if ! command -v claude >/dev/null && [ ! -x "$HOME/.local/bin/claude" ]; then
