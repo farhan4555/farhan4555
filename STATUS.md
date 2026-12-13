@@ -17,15 +17,15 @@ Tracker sheet: https://docs.google.com/spreadsheets/d/1J0fUQ5dLEiGsX2QUsCHgwgOtg
 | # | Hook | Campaign | TikTok | YouTube (PodSnips) | Submitted to Content Rewards |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Her AI caught a phishing attack before dinner | Instinct AI – Noah Shinn | Live: tiktok.com/@getpodsnips/video/7718600158975511814 | Live: youtube.com/shorts/djucXEqucNU | Yes |
-| 3 | He says you won't need apps anymore | Instinct AI – Noah Shinn | Live Dec 13 1:00 PM: tiktok.com/@getpodsnips/video/7718605466875612424 | Scheduled Dec 13 1:00 PM Alberta time (confirmed in Studio): youtube.com/shorts/NPqxDHqxwVA | Yes, Dec 13 ~1:02 PM (pending) |
-| 2 | Why ads won't work for AI assistants | Instinct AI – Noah Shinn | Not uploaded; post ~3:00 PM Alberta time Dec 13 from clips/clip2.mp4 (re-cut Dec 13, 27.7 s) | Old 0:29 draft exists (title only); post the new clips/clip2.mp4 as a new Short ~3:00 PM Alberta time | No |
+| 3 | He says you won't need apps anymore | Instinct AI – Noah Shinn | Live Dec 13 1:00 PM: tiktok.com/@getpodsnips/video/7718605466875612424 | Live Dec 13 1:00 PM (public): youtube.com/shorts/NPqxDHqxwVA | Yes, Dec 13 ~1:02 PM (pending) |
+| 2 | Why ads won't work for AI assistants | Instinct AI – Noah Shinn | Live Dec 13 2:59 PM (Branded content ON, #ad): tiktok.com/@getpodsnips/video/7718896082800954625 | Live Dec 13 ~3:00 PM (paid promotion): youtube.com/shorts/SAeID4rWWaI. Old 0:29 draft "Why ads won't work..." still sits in Studio, unused | Yes, Dec 13 ~3:01 PM (pending) |
 
 ## Pending
 - Join Alan Frei, TestMu and Gurudev campaigns.
 - (done Dec 13) clip 2 re-cut into clips/clip2.mp4; footage in clips/src/instinct_full.mp4 (youtube MfE0eOAo1CI). Old scratchpad clips were gone.
-- Post clip 2 on TikTok (Branded content ON) and YouTube Shorts (paid promotion) ~3:00 PM Alberta time Dec 13, then submit the TikTok link within 30 min.
 - Private duplicate of clip 1 (youtube.com/shorts/W77cwyCMyfA): Farhan will delete it from his other Mac. Leave it alone.
-- Submit clip 2's TikTok link right after it posts (~3:00 PM Alberta time).
+- Check Content Rewards for approvals/rejections of the 3 pending submissions (clips 1-3) and fill the 24h/7d view columns in the tracker.
+- Stale 0:29 draft of clip 2 in YouTube Studio (PodSnips): delete it if not wanted (not deleted, nobody asked).
 
 ## Accounts
 Podsnips TikTok (@getpodsnips), Instagram and YouTube (PodSnips channel) are all connected in Content Rewards (confirmed Dec 13). X is not connected.
@@ -43,3 +43,5 @@ Podsnips TikTok (@getpodsnips), Instagram and YouTube (PodSnips channel) are all
 - Instagram: Farhan decided (Dec 13) to skip Instagram for clips 1-3. From Dec 14, /daily also posts new clips on Reels (paid partnership label, #ad) and submits on campaigns that pay Instagram.
 - Git: gh is signed in on this Mac. At the end of every run: git pull --no-edit && git add -A && git commit && git push. Confirm the push worked.
 - Content Rewards submit dialog: pasting a brand-new TikTok link can fail with "couldn't read that from the platform". Fix: click the post's thumbnail card in the dialog (it lists the linked account's recent posts), tick the requirements box, Submit. The page then shows "Clip submitted". Check Submissions for exactly one new entry.
+- TikTok upload: browser upload tool caps files at 10 MB; make clips/clipN_upload.mp4 (about 2.5 Mb/s) if the clip is bigger. TikTok may show a "Turn on automatic content checks?" prompt (cancel it) and a product-tour tooltip (Got it). Branded content is under Show more > Disclose post content > Branded content. New posts can sit "Only me / Content under review" for a few minutes before going public; submit only once it shows Everyone.
+- YouTube upload via Studio > Create > Upload; set Not made for kids, Show more > Yes paid promotion, Public.
