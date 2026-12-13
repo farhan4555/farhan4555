@@ -2,7 +2,7 @@
 
 Updated by /daily at the end of every run. Read this first in a new session.
 
-Tracker sheet: (link pending: created in Google Drive on Dec 12, may be empty)
+Tracker sheet: https://docs.google.com/spreadsheets/d/1J0fUQ5dLEiGsX2QUsCHgwgOtg1xht5V1OA8mjw4G4ZQ/edit ("Podsnips Clipping Tracker — Instinct AI campaign", filled Dec 13)
 
 ## Campaign portfolio (4 slots)
 | Slot | Campaign | Rate per 1K | Pays on | Notes |
@@ -17,15 +17,14 @@ Tracker sheet: (link pending: created in Google Drive on Dec 12, may be empty)
 | # | Hook | Campaign | TikTok | YouTube (PodSnips) | Submitted to Content Rewards |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Her AI caught a phishing attack before dinner | Instinct AI – Noah Shinn | Live: tiktok.com/@getpodsnips/video/7718600158975511814 | Live: youtube.com/shorts/djucXEqucNU | Yes |
-| 3 | He says you won't need apps anymore | Instinct AI – Noah Shinn | Scheduled Dec 13 12:00 PM MT | Scheduled Dec 13 12:00 PM MT: youtube.com/shorts/NPqxDHqxwVA | No, submit within 30 min of going live |
-| 2 | Why ads won't work for AI assistants | Instinct AI – Noah Shinn | Not uploaded; schedule Dec 13 6:00 PM MT | Private draft, title set; schedule Dec 13 6:00 PM MT | No |
+| 3 | He says you won't need apps anymore | Instinct AI – Noah Shinn | Scheduled Dec 13 12:00 PM MT (TikTok Studio shows 1:00 PM because Chrome's clock is +1h; see Rules) | Scheduled Dec 13 12:00 PM MT: youtube.com/shorts/NPqxDHqxwVA | No, submit within 30 min of going live |
+| 2 | Why ads won't work for AI assistants | Instinct AI – Noah Shinn | Not uploaded; post ~2:00 PM MT Dec 13 from clips/clip2.mp4 (re-cut Dec 13, 27.7 s) | Old 0:29 draft exists (title only); post the new clips/clip2.mp4 as a new Short ~2:00 PM MT | No |
 
 ## Pending
 - Join Alan Frei, TestMu and Gurudev campaigns.
-- Move clip files from /private/tmp/claude-501/s/155553236721/scratchpad/clips/ into clips/ in this repo.
-- Finish clip 2 on YouTube and TikTok (6:00 PM MT Dec 13, Branded content + #ad).
-- Delete private duplicate of clip 1 on personal FARHAN SHEIKH channel: youtube.com/shorts/W77cwyCMyfA
-- Fill tracker sheet and put its link above.
+- (done Dec 13) clip 2 re-cut into clips/clip2.mp4; footage in clips/src/instinct_full.mp4 (youtube MfE0eOAo1CI). Old scratchpad clips were gone.
+- Post clip 2 on TikTok (Branded content ON) and YouTube Shorts (paid promotion) ~2:00 PM MT Dec 13, then submit the TikTok link within 30 min.
+- BLOCKED: delete private duplicate of clip 1, youtube.com/shorts/W77cwyCMyfA. Studio says "Oops" on both signed-in channels (PodSnips, Just Apply). The FARHAN SHEIKH channel is not signed in on this Chrome. Needs Farhan to sign in or delete it.
 - Submit clip 3 (after 12:00 PM) and clip 2 (after 6:00 PM) TikTok links to the campaign.
 
 ## Accounts
@@ -38,3 +37,7 @@ Podsnips TikTok (@getpodsnips), Instagram and YouTube (PodSnips channel) are all
 - Instinct AI campaign pays TikTok + Instagram only, not YouTube.
 - Always confirm YouTube Studio channel picker shows PodSnips before uploading.
 - Keep the Mac awake; sleep disconnects the Chrome extension.
+- Chrome's clock/timezone is +1h wrong (reports MDT, GMT-6, in December). The Mac clock (`date`) is real Mountain time (MST). TikTok Studio times display +1h: 1:00 PM there = 12:00 PM MT. Trust `date`.
+- Homebrew's plain ffmpeg has no libass, so make_clip.py's captions fail. Install `ffmpeg-full` (keg-only) and run with PATH=/opt/homebrew/opt/ffmpeg-full/bin:$PATH. setup.sh should install ffmpeg-full.
+- Never leave the YouTube Studio channel picker on another channel: it is on PodSnips now (verified Dec 13).
+- Instinct AI also pays Instagram; Instagram is connected, so /daily should post and submit there too (not done for clips 1-3).
