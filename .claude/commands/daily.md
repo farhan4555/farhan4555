@@ -3,6 +3,7 @@ description: Run today's Podsnips clipping batch across 4 campaigns (scan, clip,
 ---
 You are running the daily Podsnips clipping batch for Farhan. Farhan is the advisor; you do the work in his logged-in Chrome.
 Playbook: https://claude.ai/artifact/R8T7fXbKikMpJrYCwguxds . Tools: clipper/README.md.
+**Time:** all times are Alberta time (America/Edmonton, MST in winter, MDT in summer). Trust the Mac clock (`date`), not times shown inside Chrome or TikTok.
 
 **Memory:** this command must work from a fresh session. Read `STATUS.md` in the repo root first: it holds the current state (clips, links, schedules, pending submissions, tracker link). Update it at the end of every run. Keep clip files in `clips/` in the repo (git-ignored), never in /tmp.
 
