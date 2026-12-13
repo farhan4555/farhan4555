@@ -24,3 +24,5 @@ Do these in order and keep going without asking, except where marked STOP:
 8. **Report** to Farhan in under 10 lines: what was posted (links), views so far, approvals/rejections, money earned/pending, and anything he must do.
 
 STOP and ask Farhan only for: login codes, CAPTCHAs, connecting accounts, or anything that would cost money or delete something.
+
+**Push:** after saving state, run `git pull --no-edit && git add -A && git commit -m "<summary>" && git push` and confirm it succeeded (gh is signed in). Do this after every run.

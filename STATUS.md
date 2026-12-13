@@ -24,7 +24,7 @@ Tracker sheet: https://docs.google.com/spreadsheets/d/1J0fUQ5dLEiGsX2QUsCHgwgOtg
 - Join Alan Frei, TestMu and Gurudev campaigns.
 - (done Dec 13) clip 2 re-cut into clips/clip2.mp4; footage in clips/src/instinct_full.mp4 (youtube MfE0eOAo1CI). Old scratchpad clips were gone.
 - Post clip 2 on TikTok (Branded content ON) and YouTube Shorts (paid promotion) ~2:00 PM MT Dec 13, then submit the TikTok link within 30 min.
-- BLOCKED: delete private duplicate of clip 1, youtube.com/shorts/W77cwyCMyfA. Studio says "Oops" on both signed-in channels (PodSnips, Just Apply). The FARHAN SHEIKH channel is not signed in on this Chrome. Needs Farhan to sign in or delete it.
+- Private duplicate of clip 1 (youtube.com/shorts/W77cwyCMyfA): Farhan will delete it from his other Mac. Leave it alone.
 - Submit clip 3 (after 12:00 PM) and clip 2 (after 6:00 PM) TikTok links to the campaign.
 
 ## Accounts
@@ -40,4 +40,5 @@ Podsnips TikTok (@getpodsnips), Instagram and YouTube (PodSnips channel) are all
 - Chrome's clock/timezone is +1h wrong (reports MDT, GMT-6, in December). The Mac clock (`date`) is real Mountain time (MST). TikTok Studio times display +1h: 1:00 PM there = 12:00 PM MT. Trust `date`.
 - Homebrew's plain ffmpeg has no libass, so make_clip.py's captions fail. Install `ffmpeg-full` (keg-only) and run with PATH=/opt/homebrew/opt/ffmpeg-full/bin:$PATH. setup.sh should install ffmpeg-full.
 - Never leave the YouTube Studio channel picker on another channel: it is on PodSnips now (verified Dec 13).
-- Instinct AI also pays Instagram; Instagram is connected, so /daily should post and submit there too (not done for clips 1-3).
+- Instagram: Farhan decided (Dec 13) to skip Instagram for clips 1-3. From Dec 14, /daily also posts new clips on Reels (paid partnership label, #ad) and submits on campaigns that pay Instagram.
+- Git: gh is signed in on this Mac. At the end of every run: git pull --no-edit && git add -A && git commit && git push. Confirm the push worked.

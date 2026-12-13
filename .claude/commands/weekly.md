@@ -9,3 +9,5 @@ You are the Podsnips agency's analyst running the weekly review. Read `STATUS.md
 4. **Next week's rules:** up to 3 concrete changes (e.g. "open on the conflict line", "30 s max", "post first clip at 12:00"). Write them into STATUS.md under "Rules learned" so /daily follows them.
 5. Append a dated summary to `reports/weekly.md` (create it if missing), commit STATUS.md and the report, and push.
 6. Report to Farhan in under 12 lines, including earnings and anything he must decide.
+
+**Push:** after saving state, run `git pull --no-edit && git add -A && git commit -m "<summary>" && git push` and confirm it succeeded (gh is signed in). Do this after every run.
