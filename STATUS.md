@@ -17,7 +17,7 @@ Tracker sheet: https://docs.google.com/spreadsheets/d/1J0fUQ5dLEiGsX2QUsCHgwgOtg
 | # | Hook | Campaign | TikTok | YouTube (PodSnips) | Submitted to Content Rewards |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Her AI caught a phishing attack before dinner | Instinct AI – Noah Shinn | Live: tiktok.com/@getpodsnips/video/7718600158975511814 | Live: youtube.com/shorts/djucXEqucNU | Yes |
-| 3 | He says you won't need apps anymore | Instinct AI – Noah Shinn | Scheduled Dec 13 1:00 PM Alberta time (UTC-6; TikTok Studio confirms) | Scheduled Dec 13 1:00 PM Alberta time (confirmed in Studio): youtube.com/shorts/NPqxDHqxwVA | No, submit within 30 min of going live |
+| 3 | He says you won't need apps anymore | Instinct AI – Noah Shinn | Live Dec 13 1:00 PM: tiktok.com/@getpodsnips/video/7718605466875612424 | Scheduled Dec 13 1:00 PM Alberta time (confirmed in Studio): youtube.com/shorts/NPqxDHqxwVA | Yes, Dec 13 ~1:02 PM (pending) |
 | 2 | Why ads won't work for AI assistants | Instinct AI – Noah Shinn | Not uploaded; post ~3:00 PM Alberta time Dec 13 from clips/clip2.mp4 (re-cut Dec 13, 27.7 s) | Old 0:29 draft exists (title only); post the new clips/clip2.mp4 as a new Short ~3:00 PM Alberta time | No |
 
 ## Pending
@@ -25,7 +25,7 @@ Tracker sheet: https://docs.google.com/spreadsheets/d/1J0fUQ5dLEiGsX2QUsCHgwgOtg
 - (done Dec 13) clip 2 re-cut into clips/clip2.mp4; footage in clips/src/instinct_full.mp4 (youtube MfE0eOAo1CI). Old scratchpad clips were gone.
 - Post clip 2 on TikTok (Branded content ON) and YouTube Shorts (paid promotion) ~3:00 PM Alberta time Dec 13, then submit the TikTok link within 30 min.
 - Private duplicate of clip 1 (youtube.com/shorts/W77cwyCMyfA): Farhan will delete it from his other Mac. Leave it alone.
-- Submit clip 3 (after 1:00 PM) and clip 2 (after 6:00 PM) TikTok links to the campaign.
+- Submit clip 2's TikTok link right after it posts (~3:00 PM Alberta time).
 
 ## Accounts
 Podsnips TikTok (@getpodsnips), Instagram and YouTube (PodSnips channel) are all connected in Content Rewards (confirmed Dec 13). X is not connected.
@@ -42,3 +42,4 @@ Podsnips TikTok (@getpodsnips), Instagram and YouTube (PodSnips channel) are all
 - Never leave the YouTube Studio channel picker on another channel: it is on PodSnips now (verified Dec 13).
 - Instagram: Farhan decided (Dec 13) to skip Instagram for clips 1-3. From Dec 14, /daily also posts new clips on Reels (paid partnership label, #ad) and submits on campaigns that pay Instagram.
 - Git: gh is signed in on this Mac. At the end of every run: git pull --no-edit && git add -A && git commit && git push. Confirm the push worked.
+- Content Rewards submit dialog: pasting a brand-new TikTok link can fail with "couldn't read that from the platform". Fix: click the post's thumbnail card in the dialog (it lists the linked account's recent posts), tick the requirements box, Submit. The page then shows "Clip submitted". Check Submissions for exactly one new entry.
