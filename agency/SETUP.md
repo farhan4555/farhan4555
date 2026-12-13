@@ -30,9 +30,12 @@ Memory lives in `STATUS.md` (state, portfolio, rules learned) and the tracker sh
 3. **Sleep:** the setup script disables system sleep. Display sleep is fine; only system sleep breaks things.
 
 ## 3. Run the setup script
-Open Terminal on the M1 and paste this (it asks for your Mac password once):
+Open Terminal on the M1 and run these two commands. Don't pipe the script into bash: it needs to ask for your Mac password. Your user must be an Admin.
 ```bash
-curl -fsSL https://raw.githubusercontent.com/farhan4555/farhan4555/claude/awesome-thompson-kpe2vu/agency/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/farhan4555/farhan4555/claude/awesome-thompson-kpe2vu/agency/setup.sh -o ~/setup.sh
+```
+```bash
+bash ~/setup.sh
 ```
 It installs Homebrew, ffmpeg, Python tools, Chrome and Claude Code. It also clones the repo to `~/agency/farhan4555`, turns off sleep, sets restart after power loss, and loads the 3 schedules.
 
