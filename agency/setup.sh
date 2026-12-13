@@ -12,7 +12,8 @@ fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 echo "== 2/6 Video and Python tools"
-brew install ffmpeg python@3.12 git
+brew install ffmpeg-full python@3.12 git   # ffmpeg-full has libass (burned-in captions)
+grep -q "ffmpeg-full" "$HOME/.zprofile" 2>/dev/null || echo 'export PATH="/opt/homebrew/opt/ffmpeg-full/bin:$PATH"' >> "$HOME/.zprofile"
 brew install --cask google-chrome || true
 python3.12 -m pip install --user --upgrade --break-system-packages faster-whisper yt-dlp numpy "opencv-python-headless<5"
 

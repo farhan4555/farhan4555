@@ -9,6 +9,6 @@ tell application "Google Chrome" to activate
 delay 5
 tell application "Terminal"
   activate
-  do script "export PATH=\"\$HOME/.local/bin:/opt/homebrew/bin:\$PATH\"; cd '$REPO_DIR' && git pull -q; caffeinate -dis -w \$\$ & script -q '$LOG' claude --chrome '$CMD'"
+  do script "export PATH=\"/opt/homebrew/opt/ffmpeg-full/bin:\$HOME/.local/bin:/opt/homebrew/bin:\$PATH\"; cd '$REPO_DIR' && git pull -q; caffeinate -dis -w \$\$ & script -q '$LOG' claude --chrome '$CMD'"
 end tell
 OSA
