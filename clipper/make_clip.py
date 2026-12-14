@@ -2,17 +2,18 @@
 """Turn a moment of a long video into a vertical short.
 
 Output: 1080x1920 MP4 with
-  - a 9:16 layout (--layout): "vertical" full-screen crop that follows the active speaker,
-    "split" two speakers stacked, or "blur" the full 16:9 frame over a blurred copy.
-    "auto" (default) uses vertical when faces are found, blur otherwise.
-  - a hook title bar at the top
-  - word-by-word burned-in captions (current word highlighted), timed by Whisper
+  - a 9:16 frame built shot by shot (reframe.py): full-screen crop on the speaker, split screen
+    when two people sit far apart, or the 16:9 frame over blur for shots with no face
+  - a bold hook box at the top for the first seconds
+  - word-by-word burned-in captions (current word highlighted), placed for each shot's layout
+  - audio normalised to -14 LUFS
 
 Usage:
   python3 make_clip.py SOURCE --start 12:30 --end 13:05 --hook "He turned down $1M" -o out.mp4
   SOURCE may be a local file or a URL yt-dlp can download.
-  Optional: --layout auto|vertical|split|blur
+  Optional: --layout auto|single|split|fit   (auto picks per shot; the others force one layout)
             --model small (Whisper model size: tiny/base/small/medium)
+Always run qa_clip.py on the result before posting.
 """
 import argparse
 import os
@@ -47,7 +48,7 @@ def fetch(source: str, work: str, start: float, end: float) -> str:
         src = source
     else:
         src = os.path.join(work, "src.mp4")
-        run(["yt-dlp", "--js-runtimes", "node", "-f", "bv*[height<=1080]+ba/b", "--merge-output-format", "mp4",
+        run(["yt-dlp", "--js-runtimes", "node", "-f", "bv*[height<=2160]+ba/b", "--merge-output-format", "mp4",
              "--download-sections", f"*{start}-{end}", "--force-keyframes-at-cuts",
              "-o", src, source])
         start, end = 0.0, end - start  # downloaded section starts at 0
@@ -68,8 +69,9 @@ def esc(text: str) -> str:
     return text.replace("\\", "").replace("{", "(").replace("}", ")")
 
 
-def build_ass(words, hook: str, duration: float, path: str, per_line: int = 3, cap_align: int = 2, cap_margin: int = 760, hook_secs: float = 4.0):
-    """Captions in groups of `per_line` words; the spoken word is yellow and slightly larger."""
+def build_ass(words, hook: str, duration: float, path: str, cap_y=lambda t: 1210, per_line: int = 3, hook_secs: float = 3.0):
+    """Captions in groups of `per_line` words; the spoken word is yellow and pops slightly.
+    cap_y(t) gives the caption centre for the shot on screen at time t."""
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {W}
@@ -78,8 +80,8 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{FONT},86,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,{cap_align},80,160,{cap_margin},1
-Style: Hook,{FONT},64,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,100,0,0,3,18,0,8,80,160,290,1
+Style: Cap,{FONT},92,&H00FFFFFF,&H00FFFFFF,&H00000000,&H90000000,-1,0,0,0,100,100,0,0,1,7,3,5,90,150,0,1
+Style: Hook,{FONT},74,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,-1,0,0,0,100,100,0,0,3,22,0,8,110,170,250,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -87,7 +89,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     lines = []
     if hook:
         hook_end = duration if hook_secs <= 0 else min(duration, hook_secs)
-        lines.append(f"Dialogue: 1,{ass_time(0)},{ass_time(hook_end)},Hook,,0,0,0,,{esc(hook)}")
+        lines.append(f"Dialogue: 1,{ass_time(0)},{ass_time(hook_end)},Hook,,0,0,0,,{{\\q0\\fad(0,200)}}{esc(hook)}")
     groups = [words[i:i + per_line] for i in range(0, len(words), per_line)]
     for g in groups:
         for j, w in enumerate(g):
@@ -96,8 +98,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             parts = []
             for k, x in enumerate(g):
                 t = esc(x["word"].strip().upper())
-                parts.append("{\\c&H00F2FF&\\fscx110\\fscy110}" + t + "{\\r}" if k == j else t)
-            lines.append(f"Dialogue: 0,{ass_time(start)},{ass_time(max(end, start + 0.05))},Cap,,0,0,0,,{' '.join(parts)}")
+                parts.append("{\\c&H00F2FF&\\fscx108\\fscy108}" + t + "{\\r}" if k == j else t)
+            pos = f"{{\\an5\\pos({(W - 60) // 2},{cap_y(start)})}}"
+            lines.append(f"Dialogue: 0,{ass_time(start)},{ass_time(max(end, start + 0.05))},Cap,,0,0,0,,{pos}{' '.join(parts)}")
     with open(path, "w") as f:
         f.write(head + "\n".join(lines) + "\n")
 
@@ -125,45 +128,47 @@ def main():
     ap.add_argument("--start", required=True)
     ap.add_argument("--end", required=True)
     ap.add_argument("--hook", default="")
-    ap.add_argument("--layout", choices=["auto", "vertical", "split", "blur"], default="auto")
-    ap.add_argument("--hook-secs", type=float, default=4.0, help="seconds the hook bar shows (0 = whole clip)")
+    ap.add_argument("--layout", choices=["auto", "single", "split", "fit", "vertical", "blur"], default="auto")
+    ap.add_argument("--hook-secs", type=float, default=3.0, help="seconds the hook box shows (0 = whole clip)")
     ap.add_argument("--model", default="small")
     ap.add_argument("-o", "--out", default="clip.mp4")
     a = ap.parse_args()
+    force = {"auto": None, "vertical": None, "blur": "fit"}.get(a.layout, a.layout)
 
+    import reframe
     start, end = ts(a.start), ts(a.end)
     with tempfile.TemporaryDirectory() as work:
         cut = fetch(a.source, work, start, end)
+        info = reframe.analyse(cut)
+        # drop stray cutaways shorter than 1 s at the very start or end (e.g. a frame of another video)
+        for n in range(3):
+            sh, fps = info["shots"], info["fps"]
+            t0 = sh[0][1] / fps if len(sh) > 1 and (sh[0][1] - sh[0][0]) / fps < 1.0 else 0.0
+            t1 = sh[-1][0] / fps if len(sh) > 1 and (sh[-1][1] - sh[-1][0]) / fps < 1.0 else info["frames"] / fps
+            if t0 == 0 and t1 >= info["frames"] / fps - 0.01:
+                break
+            trimmed = os.path.join(work, f"cut_t{n}.mp4")
+            run(["ffmpeg", "-y", "-ss", f"{t0:.3f}", "-to", f"{t1:.3f}", "-i", cut,
+                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-c:a", "aac", trimmed])
+            print(f"trimmed stray shot: kept {t0:.2f}s-{t1:.2f}s", file=sys.stderr)
+            cut = trimmed
+            info = reframe.analyse(cut)
         dur = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                          "-of", "csv=p=0", cut]).stdout.strip())
+        shots = reframe.plan(info, W, H, force)
+        timeline = [{"t0": s["t0"], "t1": s["t1"], "mode": s["mode"]} for s in shots]
         words = transcribe(cut, a.model)
         ass = os.path.join(work, "caps.ass")
-        enc = ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
-               "-c:a", "aac", "-b:a", "160k", "-r", "30", "-movflags", "+faststart", a.out]
-        layout, people = a.layout, 0
-        if layout != "blur":
-            try:
-                import reframe
-                info = reframe.analyse(cut)
-                if layout == "auto":
-                    layout = "vertical" if reframe.face_ratio(info) >= 0.3 else "blur"
-            except ImportError as e:
-                print(f"reframe unavailable ({e}); using blur layout", file=sys.stderr)
-                layout = "blur"
-        if layout == "split":
-            build_ass(words, a.hook, dur, ass, cap_align=5, cap_margin=0, hook_secs=a.hook_secs)  # captions on the seam
-        else:
-            build_ass(words, a.hook, dur, ass, hook_secs=a.hook_secs)
-        if layout in ("vertical", "split"):
-            tail = ["-i", cut, "-map", "0:v", "-map", "1:a?", "-vf", f"ass={ass}", "-shortest"] + enc
-            layout, people = reframe.render(cut, info, layout, W, H, tail)
-        else:
-            fc = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=30:5,eq=brightness=-0.15[bg];"
-                  f"[0:v]scale={W}:-2[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2-80,ass={ass}[v]")
-            run(["ffmpeg", "-y", "-i", cut, "-filter_complex", fc, "-map", "[v]", "-map", "0:a?"] + enc)
+        build_ass(words, a.hook, dur, ass, cap_y=lambda t: reframe.caption_y(timeline, t), hook_secs=a.hook_secs)
+        enc = ["-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-profile:v", "high",
+               "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+               "-r", "30", "-movflags", "+faststart", a.out]
+        tail = ["-i", cut, "-map", "0:v", "-map", "1:a?", "-vf", f"ass={ass}", "-shortest"] + enc
+        timeline = reframe.render(cut, info, shots, W, H, tail)
         with open(os.path.splitext(a.out)[0] + ".txt", "w") as f:
             f.write(" ".join(w["word"].strip() for w in words))
-    print(f"wrote {a.out} ({dur:.1f}s, {len(words)} words, layout={layout}, people={people})")
+    modes = ", ".join(f"{s['t0']:.1f}-{s['t1']:.1f}s {s['mode']}" for s in timeline)
+    print(f"wrote {a.out} ({dur:.1f}s, {len(words)} words)\nshots: {modes}")
 
 
 if __name__ == "__main__":

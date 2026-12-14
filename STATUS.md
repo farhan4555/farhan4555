@@ -31,8 +31,8 @@ Tracker sheet: https://docs.google.com/spreadsheets/d/1J0fUQ5dLEiGsX2QUsCHgwgOtg
 Podsnips TikTok (@getpodsnips), Instagram and YouTube (PodSnips channel) are all connected in Content Rewards (confirmed Dec 13). X is not connected.
 
 ## Rules learned
-- Layout (research Dec 13): full-screen vertical that follows the speaker is the default for podcast clips; split for rapid back-and-forth; blurred frame only for trailers, gameplay, screens, wide shots. Borders/letterboxing alone don't count as original edits on Instagram.
-- A/B test running: for the next 6 podcast clips, alternate vertical and blur for the same campaign; compare average % watched and 2-second hold in TikTok Studio analytics. /weekly decides the winner.
+- Editor v2 (Dec 14, after Farhan called clips 1-3 bad): clips 1 and 3 used the blur layout (small video floating in blur, looked cheap) and clip 2 opened on a wide shot with the crop on the empty table (the old face detector couldn't see small faces). Clip 1 also opened on a 0.5 s frame of another video. make_clip.py now uses the YuNet face detector, finds camera cuts and dissolves, picks a layout per shot (full-screen face / split screen / fit-over-blur only for faceless shots) and trims stray edge shots. Blur for whole podcast clips is retired, and the vertical-vs-blur A/B test is cancelled.
+- Every clip must pass `clipper/qa_clip.py` and a look at its contact sheet before posting.
 - Platform choice per campaign: post and submit on every connected platform the campaign pays on. Cross-post (without submitting) to other connected platforms only for growth.
 - Instinct AI campaign pays TikTok + Instagram only, not YouTube.
 - Always confirm YouTube Studio channel picker shows PodSnips before uploading.
